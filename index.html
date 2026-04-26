@@ -1,0 +1,332 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent}
+.page{padding:16px 0;display:flex;flex-direction:column;gap:32px}
+.section{border-radius:12px;padding:20px;border:1.5px solid}
+.sec-green{background:#F0FDF4;border-color:#86EFAC}
+.sec-blue{background:#EFF6FF;border-color:#93C5FD}
+.sec-yellow{background:#FEFCE8;border-color:#FDE047}
+.sec-purple{background:#FAF5FF;border-color:#C4B5FD}
+.sec-orange{background:#FFF7ED;border-color:#FED7AA}
+.sec-red{background:#FFF1F2;border-color:#FECDD3}
+.sec-brown{background:#FDF8F0;border-color:#D6B896}
+.sec-black{background:#F8F9FA;border-color:#CBD5E1}
+.sec-final{background:#1E1E2E;border-color:#4B4B6B}
+.sec-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;margin-bottom:10px;letter-spacing:.04em}
+.sec-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:14px;line-height:1.3}
+.sticky-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sticky{padding:8px 12px;border-radius:8px;font-size:12px;font-weight:400;line-height:1.5;flex:0 0 auto;max-width:200px}
+.sticky-green{background:#DCFCE7;color:#15803D;border:1px solid #86EFAC}
+.sticky-blue{background:#DBEAFE;color:#1D4ED8;border:1px solid #93C5FD}
+.sticky-yellow{background:#FEF9C3;color:#854D0E;border:1px solid #FDE047}
+.sticky-purple{background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD}
+.sticky-orange{background:#FFEDD5;color:#9A3412;border:1px solid #FED7AA}
+.sticky-red{background:#FFE4E6;color:#9F1239;border:1px solid #FECDD3}
+.sticky-gray{background:#F1F5F9;color:#334155;border:1px solid #CBD5E1}
+.sticky-white{background:#fff;color:#334155;border:1px solid #E2E8F0}
+.sticky-dark{background:#2D2D44;color:#C4B5FD;border:1px solid #4B4B6B}
+.callout{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:8px}
+.callout-arrow{font-size:16px;flex-shrink:0;margin-top:-1px}
+.callout-green{background:#F0FDF4;border-left:3px solid #22C55E;color:#15803D}
+.callout-blue{background:#EFF6FF;border-left:3px solid #3B82F6;color:#1D4ED8}
+.callout-orange{background:#FFF7ED;border-left:3px solid #F97316;color:#9A3412}
+.callout-purple{background:#FAF5FF;border-left:3px solid #8B5CF6;color:#5B21B6}
+.callout-red{background:#FFF1F2;border-left:3px solid #F43F5E;color:#9F1239}
+.callout-dark{background:#2D2D44;border-left:3px solid #8B5CF6;color:#E9D5FF}
+.divider{height:1px;background:rgba(0,0,0,.08);margin:12px 0}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.token-group{background:rgba(255,255,255,.7);border-radius:8px;padding:10px 12px;border:1px solid rgba(0,0,0,.07)}
+.token-icon{font-size:14px;margin-bottom:4px}
+.token-title{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.token-item{font-size:11px;color:var(--color-text-secondary);line-height:1.7}
+.col-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding-bottom:6px;border-bottom:1.5px solid rgba(0,0,0,.1)}
+.comp-card{background:rgba(255,255,255,.8);border-radius:8px;border:1px solid rgba(0,0,0,.08);padding:10px 12px}
+.comp-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.comp-row{display:flex;gap:4px;flex-wrap:wrap}
+.comp-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0}
+.warn-sticky{background:#FEF3C7;border:1.5px dashed #F59E0B;color:#92400E;border-radius:8px;padding:10px 12px;font-size:12px;margin-top:10px}
+.final-text{color:#E9D5FF;font-size:16px;font-weight:500;line-height:1.7;text-align:center;padding:10px 0}
+.final-sub{color:#A78BFA;font-size:12px;text-align:center;margin-top:6px}
+.metric-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.metric-chip{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.1);border-radius:6px;padding:6px 10px;font-size:11px;color:var(--color-text-primary)}
+.metric-chip span{display:block;font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tool-pill{padding:4px 12px;border-radius:99px;font-size:11px;font-weight:500}
+.instr{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin-bottom:6px}
+</style>
+
+<div class="page">
+
+  <!-- SECTION 1 -->
+  <div class="section sec-green">
+    <div class="sec-label" style="background:#DCFCE7;color:#15803D">Section 1 of 11 — Purpose</div>
+    <div class="sec-title">Why this design system exists</div>
+    <div class="instr">Copy the sticky notes below into FigJam as individual stickies</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-green">Ensure UX consistency across MyGP ecosystem</div>
+      <div class="sticky sticky-green">Reduce design & dev time (SLA efficiency)</div>
+      <div class="sticky sticky-green">Improve conversion (CRO-driven UI)</div>
+      <div class="sticky sticky-green">Enable scalable marketplace + telco integration</div>
+      <div class="sticky sticky-green">Align internal + agency output</div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:11px;font-weight:500;color:#15803D;margin-bottom:6px">Success metrics box (right side)</div>
+    <div class="metric-row">
+      <div class="metric-chip">% component reuse<span>Track quarterly</span></div>
+      <div class="metric-chip">Time to design (before vs after)<span>Benchmark sprint 1</span></div>
+      <div class="metric-chip">Conversion uplift<span>A/B test key flows</span></div>
+      <div class="metric-chip">UX consistency score<span>Heuristic audit</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section sec-blue">
+    <div class="sec-label" style="background:#DBEAFE;color:#1D4ED8">Section 2 — Principles (Taste Layer)</div>
+    <div class="sec-title">Design principles — decision filters</div>
+    <div class="instr">Place as 5 large sticky cards, spaced apart</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-blue" style="max-width:160px;padding:14px 12px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">01</div>
+        Clarity over cleverness
+      </div>
+      <div class="sticky sticky-blue" style="max-width:160px;padding:14px 12px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">02</div>
+        Calm, human, assistive
+      </div>
+      <div class="sticky sticky-blue" style="max-width:160px;padding:14px 12px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">03</div>
+        Progressive disclosure — reduce cognitive load
+      </div>
+      <div class="sticky sticky-blue" style="max-width:160px;padding:14px 12px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">04</div>
+        Trust through transparency (pricing, data clarity)
+      </div>
+      <div class="sticky sticky-blue" style="max-width:160px;padding:14px 12px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">05</div>
+        Premium restraint
+      </div>
+    </div>
+    <div class="callout callout-blue"><span class="callout-arrow">→</span><span>Used to resolve design debates — when two options feel equal, run them through these filters</span></div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section sec-yellow">
+    <div class="sec-label" style="background:#FEF9C3;color:#854D0E">Section 3 — Audit Experience</div>
+    <div class="sec-title">Current experience audit</div>
+    <div class="col2">
+      <div>
+        <div class="col-label">Column A — Screens to audit</div>
+        <div class="sticky-row" style="flex-direction:column;gap:6px">
+          <div class="sticky sticky-yellow" style="max-width:100%">Success screen</div>
+          <div class="sticky sticky-yellow" style="max-width:100%">Product landing</div>
+          <div class="sticky sticky-yellow" style="max-width:100%">Offer details</div>
+          <div class="sticky sticky-yellow" style="max-width:100%">Payment flow</div>
+          <div class="sticky sticky-yellow" style="max-width:100%">Home cards</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-label">Column B — Issues found</div>
+        <div class="sticky-row" style="flex-direction:column;gap:6px">
+          <div class="sticky sticky-red" style="max-width:100%">Inconsistent UI patterns</div>
+          <div class="sticky sticky-red" style="max-width:100%">Weak hierarchy</div>
+          <div class="sticky sticky-red" style="max-width:100%">Poor CTA clarity</div>
+          <div class="sticky sticky-red" style="max-width:100%">Redundant components</div>
+          <div class="sticky sticky-red" style="max-width:100%">CRO gaps</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-red" style="margin-top:12px"><span class="callout-arrow">→</span><span>Red stickies = UX debt. Attach a screenshot to each issue for reference.</span></div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section sec-purple">
+    <div class="sec-label" style="background:#EDE9FE;color:#5B21B6">Section 4 — Foundations (Tokens)</div>
+    <div class="sec-title">Design tokens — system physics</div>
+    <div class="col3" style="margin-bottom:10px">
+      <div class="token-group">
+        <div class="token-icon">🎨</div>
+        <div class="token-title">Color</div>
+        <div class="token-item">Primary / Secondary / Surface</div>
+        <div class="token-item">Semantic: Success / Error / Warning</div>
+      </div>
+      <div class="token-group">
+        <div class="token-icon">🔤</div>
+        <div class="token-title">Typography</div>
+        <div class="token-item">Display / Heading / Body / Caption</div>
+        <div class="token-item">Scale system</div>
+      </div>
+      <div class="token-group">
+        <div class="token-icon">📐</div>
+        <div class="token-title">Spacing</div>
+        <div class="token-item">4pt / 8pt grid</div>
+        <div class="token-item">Layout rhythm</div>
+      </div>
+      <div class="token-group">
+        <div class="token-icon">🌑</div>
+        <div class="token-title">Elevation</div>
+        <div class="token-item">Surface levels</div>
+        <div class="token-item">Glass / depth hierarchy</div>
+      </div>
+      <div class="token-group">
+        <div class="token-icon">🎞</div>
+        <div class="token-title">Motion</div>
+        <div class="token-item">Duration: Fast / Normal / Slow</div>
+        <div class="token-item">Easing curves</div>
+      </div>
+    </div>
+    <div class="callout callout-purple"><span class="callout-arrow">→</span><span>Tokens = single source of truth for design + code. One change here propagates everywhere.</span></div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section sec-orange">
+    <div class="sec-label" style="background:#FFEDD5;color:#9A3412">Section 5 — Component System</div>
+    <div class="sec-title">Core components</div>
+    <div class="instr">Create a card per component with these 4 sub-sections each</div>
+    <div class="col3">
+      <div class="comp-card">
+        <div class="comp-title">Button</div>
+        <div class="comp-row">
+          <span class="comp-tag">Anatomy</span><span class="comp-tag">States</span><span class="comp-tag">Variants</span><span class="comp-tag">Usage rules</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-title">Input field</div>
+        <div class="comp-row">
+          <span class="comp-tag">Anatomy</span><span class="comp-tag">States</span><span class="comp-tag">Variants</span><span class="comp-tag">Usage rules</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-title">Card (Offer / OTT / Payment)</div>
+        <div class="comp-row">
+          <span class="comp-tag">Anatomy</span><span class="comp-tag">States</span><span class="comp-tag">Variants</span><span class="comp-tag">Usage rules</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-title">Navigation (Top / Bottom)</div>
+        <div class="comp-row">
+          <span class="comp-tag">Anatomy</span><span class="comp-tag">States</span><span class="comp-tag">Variants</span><span class="comp-tag">Usage rules</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-title">Modal / Bottom sheet</div>
+        <div class="comp-row">
+          <span class="comp-tag">Anatomy</span><span class="comp-tag">States</span><span class="comp-tag">Variants</span><span class="comp-tag">Usage rules</span>
+        </div>
+      </div>
+    </div>
+    <div class="warn-sticky">⚠ Don't create a new component unless an existing one genuinely cannot solve the problem.</div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section sec-red">
+    <div class="sec-label" style="background:#FFE4E6;color:#9F1239">Section 6 — Interaction & Motion</div>
+    <div class="sec-title">Interaction & motion system</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-red">Micro-interactions — tap, success, error</div>
+      <div class="sticky sticky-red">Transitions — page, modal</div>
+      <div class="sticky sticky-red">Gesture behavior</div>
+      <div class="sticky sticky-red">Feedback loops</div>
+    </div>
+    <div class="callout callout-red"><span class="callout-arrow">→</span><span>Principle: Every action must feel responsive, predictable, reversible.</span></div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section sec-brown">
+    <div class="sec-label" style="background:#FDF3E3;color:#7C4A10">Section 7 — Accessibility</div>
+    <div class="sec-title">Accessibility standards</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-gray">WCAG 2.2 compliance</div>
+      <div class="sticky sticky-gray">Contrast ratios</div>
+      <div class="sticky sticky-gray">Touch targets (48px min)</div>
+      <div class="sticky sticky-gray">Screen reader support</div>
+      <div class="sticky sticky-gray">Motion sensitivity</div>
+    </div>
+    <div class="callout callout-orange"><span class="callout-arrow">→</span><span>Accessibility is baseline, not feature. Audit every component before shipping.</span></div>
+  </div>
+
+  <!-- SECTION 8 -->
+  <div class="section sec-black">
+    <div class="sec-label" style="background:#F1F5F9;color:#334155">Section 8 — Documentation</div>
+    <div class="sec-title">Documentation system</div>
+    <div class="col2">
+      <div>
+        <div class="col-label">Content per component doc</div>
+        <div class="sticky-row" style="flex-direction:column;gap:6px">
+          <div class="sticky sticky-white" style="max-width:100%">Do's / Don'ts</div>
+          <div class="sticky sticky-white" style="max-width:100%">Usage examples</div>
+          <div class="sticky sticky-white" style="max-width:100%">Edge cases</div>
+          <div class="sticky sticky-white" style="max-width:100%">Patterns (flows, not just UI)</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-label">Tooling</div>
+        <div class="tools-row">
+          <div class="tool-pill" style="background:#DBEAFE;color:#1D4ED8">Figma</div>
+          <div class="tool-pill" style="background:#FFF7ED;color:#9A3412">Storybook</div>
+          <div class="tool-pill" style="background:#EDE9FE;color:#5B21B6">Zeroheight</div>
+          <div class="tool-pill" style="background:#F1F5F9;color:#334155">Notion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9 -->
+  <div class="section sec-blue">
+    <div class="sec-label" style="background:#DBEAFE;color:#1D4ED8">Section 9 — Engineering Integration ⚡ Don't leave this empty</div>
+    <div class="sec-title">Engineering integration</div>
+    <div class="instr">This is where most design systems fail — give it full attention</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-blue">Token → code mapping</div>
+      <div class="sticky sticky-blue">Component library (React / React Native)</div>
+      <div class="sticky sticky-blue">Version control</div>
+      <div class="sticky sticky-blue">Dark mode tokenization</div>
+      <div class="sticky sticky-blue">Performance optimization</div>
+    </div>
+    <div class="callout callout-blue" style="margin-top:10px"><span class="callout-arrow">→</span><span style="font-weight:500">Design system = shippable, not visual. If it can't be built, it doesn't exist.</span></div>
+  </div>
+
+  <!-- SECTION 10 -->
+  <div class="section sec-green">
+    <div class="sec-label" style="background:#DCFCE7;color:#15803D">Section 10 — Governance</div>
+    <div class="sec-title">System governance</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-green">Contribution model</div>
+      <div class="sticky sticky-green">Review process</div>
+      <div class="sticky sticky-green">Versioning (v1 → v2)</div>
+      <div class="sticky sticky-green">Deprecation rules</div>
+    </div>
+    <div class="callout callout-green"><span class="callout-arrow">→</span><span>Design system is a product, not a file. Assign an owner. Run sprints. Ship updates.</span></div>
+  </div>
+
+  <!-- SECTION 11 -->
+  <div class="section sec-yellow">
+    <div class="sec-label" style="background:#FEF9C3;color:#854D0E">Section 11 — Adoption</div>
+    <div class="sec-title">Adoption strategy</div>
+    <div class="sticky-row">
+      <div class="sticky sticky-yellow">Mandatory for all new features</div>
+      <div class="sticky sticky-yellow">Retrofit high-impact screens first</div>
+      <div class="sticky sticky-yellow">Team training (design + dev + agency)</div>
+      <div class="sticky sticky-yellow">Templates for speed</div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:11px;font-weight:500;color:#854D0E;margin-bottom:6px">Adoption metrics</div>
+    <div class="metric-row">
+      <div class="metric-chip">Adoption rate<span>% screens using system</span></div>
+      <div class="metric-chip">Time saved<span>hrs per sprint</span></div>
+      <div class="metric-chip">UX consistency<span>heuristic score</span></div>
+    </div>
+  </div>
+
+  <!-- FINAL LAYER -->
+  <div class="section sec-final">
+    <div style="font-size:11px;font-weight:500;color:#A78BFA;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px">Final layer — pin this at the bottom of every section</div>
+    <div class="final-text">
+      "UI Kit = Assets<br>
+      Design System = Decisions + Behavior + Governance"
+    </div>
+    <div class="final-sub">Add this as a large sticky at the bottom of the FigJam board</div>
+  </div>
+
+</div>
